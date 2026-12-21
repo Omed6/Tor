@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tor Auto Clicker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <h1>Tor Auto Clicker</h1>
+    <label>Click method
+      <select id="mode">
+        <option value="both" selected>Both: button + position</option>
+        <option value="button">Webpage button</option>
+        <option value="position">Fixed position</option>
+      </select>
+    </label>
+    <label>Button CSS selector
+      <input id="selector" value="button" maxlength="200">
+    </label>
+    <div class="pair">
+      <label>X position <input id="x" type="number" min="0" value="200"></label>
+      <label>Y position <input id="y" type="number" min="0" value="200"></label>
+    </div>
+    <label>Interval (milliseconds, min 250)
+      <input id="interval" type="number" min="250" max="60000" value="1000">
+    </label>
+    <label>Maximum successful clicks (1–1000)
+      <input id="maxClicks" type="number" min="1" max="1000" value="100">
+    </label>
+    <div class="buttons">
+      <button id="start">Start</button>
+      <button id="stop" class="secondary">Stop</button>
+    </div>
+    <p id="status" role="status">Stopped. Select a target carefully.</p>
+    <p class="note">Works only on webpages where Safari grants access. Position is measured from the visible webpage's top-left. Synthetic webpage clicks are not physical taps and some sites ignore them.</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
