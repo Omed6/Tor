@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Tor Auto Clicker",
+  "version": "1.0.0",
+  "description": "A user-controlled repeat click helper for webpages in Safari.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "action": {
+    "default_title": "Tor Auto Clicker",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
