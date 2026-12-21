@@ -51,7 +51,7 @@
     }, interval);
   };
 
-  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  browser.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (message && message.type === "TOR_START") {
       start(message.settings || {});
       sendResponse({ running: !!timer, count });
