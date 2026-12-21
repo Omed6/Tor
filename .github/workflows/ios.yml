@@ -29,6 +29,28 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Package Safari Web Extension as an iOS project
+        run: |
+          set -euo pipefail
+          PACKAGER=safari-web-extension-packager
+          if ! xcrun --find "$PACKAGER" >/dev/null 2>&1; then
+            PACKAGER=safari-web-extension-converter
+          fi
+          mkdir -p build
+          xcrun "$PACKAGER" "$GITHUB_WORKSPACE/safari-extension" \
+            --project-location "$GITHUB_WORKSPACE/build/safari-extension" \
+            --app-name "Tor Safari" \
+            --bundle-identifier "com.omed6.tor.safari" \
+            --swift \
+            --ios-only \
+            --copy-resources \
+            --no-open \
+            --no-prompt \
+            --force
+          echo "Generated Safari extension Xcode project:"
+          find build/safari-extension -name "*.xcodeproj" -maxdepth 4 -print
+
+
       - name: Configure iOS project
         run: flutter build ios --release --no-codesign --config-only
 
