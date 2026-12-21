@@ -1,0 +1,1 @@
+Original Auto Clicker Pro icon concept. To generate platform launcher icons, add flutter_launcher_icons as a dev dependency and configure it to use assets/app_icon.png, then run dart run flutter_launcher_icons. The core project intentionally has no third-party runtime dependencies.
